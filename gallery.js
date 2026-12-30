@@ -21,7 +21,8 @@ function card(group,i) {
   link.className='project'; link.href='#'+group.id;
   const single = group.frames.length===1;
   const summary = num(group.frames.length);
-  const img = new Image(),key=group.frames[0];
+  const img = new Image(),key=group.usePickAsCover?group.pick:group.frames[0];
+  if(group.usePickAsCover)link.href+='/'+(group.frames.indexOf(key)+1);
   img.loading='lazy'; img.decoding='async'; img.alt='';
   const large=filter==='all' && i%5<2;
   img.sizes='(max-width: 900px) 46vw, '+(large?'52vw':'30vw');
@@ -79,7 +80,7 @@ const tabs=featured.map((g,i)=>{
   const button=document.createElement('button'), img=new Image();
   button.setAttribute('aria-label',g.title);
   button.title=g.title;
-  img.src=g.pick?still(g.pick+'-strip'):still(g.frames[0],true);
+  img.src=g.usePickAsCover?still(g.pick,true):g.pick?still(g.pick+'-strip'):still(g.frames[0],true);
   img.alt=''; img.draggable=false;
   img.style.objectPosition=g.position||'50% 44%';
   button.append(img);
