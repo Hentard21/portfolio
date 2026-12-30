@@ -6,8 +6,8 @@ const wrap = (i,n) => (i+n)%n;
 const still = (key,small=false) => 'assets/stills/'+key+(small?'-sm':'')+'.webp';
 const film = {id:'reel',title:'Showreel',en:'Photography & Film',ru:'Фото и видео'};
 const projects = [film,...photographs];
-const featured = ['neon-hours','reel','passing-light','fog-line'].map(id=>projects.find(g=>g.id===id));
-const viewer = $('#viewer'), cover = $('.cover'), shots = $$('.shot'), tabs = $$('.thumbnails button');
+const featured = [{id:'about',title:'Mark Kaliuzhnyi',pick:'mark'},...photographs];
+const viewer = $('#viewer'), cover = $('.cover'), strip = $('.thumbnails'), spot = $('.spotlight');
 let current = 0, active = null, frame = 0, filter = 'all';
 let language = new URLSearchParams(location.search).get('lang')==='ru'?'ru':'en';
 let heroVisible = true, returnFocus = null, enteredFromSite = false;
@@ -48,22 +48,59 @@ function renderPhotos() {
 $$('[data-filter]').forEach(btn=>btn.onclick=()=>{filter=btn.dataset.filter;renderPhotos()});
 new IntersectionObserver(([entry])=>{heroVisible=entry.intersectionRatio>.25},{threshold:[0,.25]}).observe(cover);
 document.addEventListener('visibilitychange',()=>{if(document.hidden) $('.picture video')?.pause()});
-function feature(index) {
-  current=wrap(index,featured.length);
-  const target=shots[current],key=target.dataset.key;
-  if(!target.children.length){
-    const image=new Image(); image.alt=''; image.src=key==='reel'?'assets/films/reel.webp?v=4':still(key); target.append(image);
-  }
-  shots.forEach((shot,i)=>{
-    shot.classList.toggle('is-active',i===current);
-    tabs[i].setAttribute('aria-pressed',i===current);
-  });
-  $('#number').textContent=num(current+1);
-  $('.counter').style.setProperty('--bar',(25*current)+'%');
-  $('#feature span').textContent=featured[current].title;
-  $('#feature').href='#'+featured[current].id;
+const tabs=featured.map((g,i)=>{
+  const button=document.createElement('button'), img=new Image();
+  button.setAttribute('aria-label',g.title);
+  button.title=g.title;
+  img.src=g.pick?still(g.pick+'-strip'):still(g.frames[0],true);
+  img.alt='';
+  img.style.objectPosition=g.position||'50% 44%';
+  button.append(img);
+  button.onclick=()=>feature(i);
+  strip.append(button);
+  return button;
+});
+$('#total').textContent=num(featured.length);
+function alignStrip(smooth=false){
+  const tab=tabs[current];
+  const left=tab.getBoundingClientRect().left-strip.getBoundingClientRect().left+
+    strip.scrollLeft+(tab.offsetWidth-strip.clientWidth)/2;
+  strip.scrollTo({left,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
 }
-tabs.forEach((b,i)=>b.onclick=()=>feature(i));
+new ResizeObserver(()=>alignStrip()).observe(strip);
+function feature(index,animate=true) {
+  current=wrap(index,featured.length);
+  const g=featured[current],intro=current===0;
+  $('.opening').hidden=!intro;
+  $('.reel').hidden=!intro;
+  spot.hidden=intro;
+  if(!intro){
+    const key=g.pick||g.frames[0];
+    const image=new Image();
+    image.className='print';
+    image.alt=notes[key]?txt(notes[key][2],notes[key][1]):description(g);
+    image.src=still(key);
+    image.style.backgroundImage='url("'+still(key,true)+'")';
+    image.onload=()=>image.style.removeProperty('background-image');
+    spot.querySelector('img').replaceWith(image);
+    spot.href='#'+g.id;
+    spot.querySelector('h2').textContent=g.title;
+    spot.querySelector('.project-link span').textContent=g.frames.length===1?
+      txt('View photograph','Открыть фотографию'):txt('View series','Смотреть серию');
+  }
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-pressed',i===current);
+    tab.tabIndex=i===current?0:-1;
+  });
+  if(strip.contains(document.activeElement))tabs[current].focus({preventScroll:true});
+  alignStrip(animate);
+  $('#number').textContent=num(current+1);
+  $('.counter').style.setProperty('--bar',100*current/(featured.length-1)+'%');
+  $('#feature span').textContent=intro?txt('About me','Обо мне'):g.title;
+  $('#feature').href='#'+g.id;
+}
+$('.brand').addEventListener('click',()=>feature(0));
+$('footer a').addEventListener('click',()=>feature(0));
 $('.steps .next').onclick=()=>feature(current+1);
 $('.steps .prev').onclick=()=>feature(current-1);
 function showFrame(index) {
@@ -83,7 +120,7 @@ function showFrame(index) {
   $$('.frames button').forEach((b,i)=>b.setAttribute('aria-pressed',frame===i));
   if(keys.length>1)new Image().src=still(keys[wrap(frame+1,keys.length)]);
 }
-function display(group,autoplay=false){
+function display(group,autoplay=false,first=0){
   active=group;
   const movie=group===film;
   $('.picture video')?.pause();
@@ -121,7 +158,7 @@ function display(group,autoplay=false){
     b.onclick=()=>showFrame(i);
     return b;
   }));
-  showFrame(0);
+  showFrame(first);
 }
 function dismiss(){
   if(!viewer.open)return;
@@ -169,7 +206,8 @@ document.addEventListener('click',e=>{
     returnFocus=link;enteredFromSite=true;
     history.pushState(null,'',link.hash);
   }
-  display(group,true);
+  const fromCover=link===spot||link.id==='feature';
+  display(group,true,fromCover?Math.max(0,group.frames.indexOf(group.pick)):0);
 });
 window.addEventListener('hashchange',route);
 viewer.addEventListener('cancel',e=>{e.preventDefault();exitViewer()});
@@ -186,7 +224,7 @@ document.addEventListener('keydown',e=>{
 function swipe(node,move) {
   let start=null;
   node.addEventListener('touchstart',e=>{
-    start=e.touches.length===1&&!e.target.closest('button,a,video')?e.touches[0]:null;
+    start=e.touches.length===1&&!e.target.closest('button,a:not(.spotlight),video,.thumbnails')?e.touches[0]:null;
   },{passive:true});
   node.addEventListener('touchend',e=>{
     if(!start)return;
@@ -209,6 +247,7 @@ function localise(lang) {
     el.setAttribute('aria-label',lang==='ru'?el.dataset.label:el.dataset.orig);
   });
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  feature(current,false);
   renderPhotos();
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>{
@@ -220,6 +259,13 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{
 });
 
 const notes = {
+  rider:['In the saddle','В седле','A rider turns towards the camera as the horse passes a bank of bright windows.'],
+  rein:['At the reins','Узда','Two women adjust a bridle on either side of a piebald horse.'],
+  arena:['The riding hall','Манеж','A rider pauses beneath the high windows of an indoor arena.'],
+  iris:['Carmine','Кармин','A woman looks back over her shoulder, a line of red beneath each eye.'],
+  sparks:['Sparks','Искры','A couple embraces under an arch of golden sparks.'],
+  rim:['Backlight','Контровой свет','A woman’s hair catches the light in a dark room.'],
+  double:['Double Take','Два взгляда','A painted face looks over a man’s shoulder at the bar.'],
   red: ['Red light','Красный свет','A woman lowers her sunglasses and looks into the camera under red neon.'],
   glasses: ['Reflections','Отражения','A smile in profile, shop lights reflected in dark glasses.'],
   suspended: ['Suspended, Khibiny Mountains','Хибины','Three empty chairs hang above a lone figure on the snow in the Khibiny Mountains.'],

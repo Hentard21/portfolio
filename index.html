@@ -9,15 +9,15 @@
   <meta property="og:title" content="Mark Kaliuzhnyi — Photography &amp; Film">
   <meta property="og:description" content="Portraits, documentary photography and a 20-second showreel by Mark Kaliuzhnyi, based in Yerevan, Armenia.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://hentard21.github.io/portfolio/assets/share.jpg">
-  <meta property="og:image:alt" content="A woman in sunglasses lit by a red sign at night.">
+  <meta property="og:image" content="https://hentard21.github.io/portfolio/assets/share.jpg?v=7">
+  <meta property="og:image:alt" content="Mark Kaliuzhnyi in the studio.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sofia-sans-xcond.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/stills/red.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="catalogue.js?v=6" defer></script>
-  <script src="gallery.js?v=6" defer></script>
+  <link rel="preload" as="image" href="assets/stills/mark.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="catalogue.js?v=7" defer></script>
+  <script src="gallery.js?v=7" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -37,29 +37,29 @@
     </nav>
   </header>
   <main>
-    <section class="cover" aria-labelledby="name">
-      <div class="reel" aria-hidden="true">
-        <div class="shot is-active" data-key="red"><img src="assets/stills/red.webp" alt="" fetchpriority="high" width="1200" height="1800"></div>
-        <div class="shot" data-key="reel"></div>
-        <div class="shot" data-key="study"></div>
-        <div class="shot" data-key="haze-3"></div>
+    <section class="cover" aria-label="Mark Kaliuzhnyi">
+      <div class="reel">
+        <div class="shot"><img src="assets/stills/mark.webp" alt="Mark Kaliuzhnyi" fetchpriority="high" width="1440" height="2160"></div>
       </div>
       <div class="opening">
         <p class="kicker"><i></i><span data-ru="Фотограф и кинооператор">Photographer &amp; filmmaker</span></p>
         <h1 id="name"><span>Mark</span> <span>Kaliuzhnyi</span></h1>
         <div class="actions"><a class="visit" href="#reel"><span class="circle"><i class="play"></i></span><span data-ru="Смотреть шоурил">Watch showreel</span><small>00:20</small></a><a class="explore" href="#photography"><span data-ru="Фотографии">Photography</span><svg class="down"><use href="#arrow"/></svg></a></div>
       </div>
-      <div class="transport" role="group" aria-label="Featured series">
+      <a class="spotlight" hidden href="#photography">
+        <img alt="" class="print">
+        <div class="project-info">
+          <p class="kicker"><i></i><span data-ru="Избранное">Selected work</span></p>
+          <h2></h2>
+          <span class="project-link"><span></span> <svg class="up-right"><use href="#arrow"/></svg></span>
+        </div>
+      </a>
+      <div class="transport" role="group" aria-label="Featured series" data-label="Избранные серии">
         <div class="position">
-          <span class="counter"><b id="number">01</b><i></i>04</span>
-          <a id="feature" href="#neon-hours" aria-live="polite"><span>Neon Hours</span><svg class="up-right"><use href="#arrow"/></svg></a>
+          <span class="counter"><b id="number">01</b><i></i><span id="total"></span></span>
+          <a id="feature" href="#about" aria-live="polite"><span>About</span><svg class="up-right"><use href="#arrow"/></svg></a>
         </div>
-        <div class="thumbnails">
-          <button aria-label="Neon Hours" aria-pressed="true"><img src="assets/stills/red-sm.webp" alt=""></button>
-          <button aria-label="Showreel" aria-pressed="false"><img src="assets/films/reel.webp?v=4" alt=""></button>
-          <button aria-label="Passing Light" aria-pressed="false"><img src="assets/stills/study-sm.webp" alt=""></button>
-          <button aria-label="Fog Line" aria-pressed="false"><img src="assets/stills/haze-3-sm.webp" alt=""></button>
-        </div>
+        <div class="thumbnails"></div>
         <div class="steps">
           <button class="prev circle" aria-label="Previous series" data-label="Предыдущая серия"><svg class="left"><use href="#arrow"/></svg></button>
           <button class="next circle" aria-label="Next series" data-label="Следующая серия"><svg><use href="#arrow"/></svg></button>
