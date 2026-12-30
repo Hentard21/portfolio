@@ -6,14 +6,15 @@ const wrap = (i,n) => (i+n)%n;
 const still = (key,small=false) => 'assets/stills/'+key+(small?'-sm':'')+'.webp';
 const film = {id:'reel',title:'Showreel',en:'Photography & Film',ru:'Фото и видео'};
 const projects = [film,...photographs];
-const featured = [{id:'about',title:'Mark Kaliuzhnyi',pick:'mark'},...photographs];
+const featured = [{id:'about',title:'Mark Ponomarenko',pick:'mark'},...photographs];
 const viewer = $('#viewer'), cover = $('.cover'), strip = $('.thumbnails'), spot = $('.spotlight');
+let layout = new URLSearchParams(location.search).get('view')==='sheet'?'sheet':'series';
 let current = 0, active = null, frame = 0, filter = 'all';
 let language = new URLSearchParams(location.search).get('lang')==='ru'?'ru':'en';
 let heroVisible = true, returnFocus = null, enteredFromSite = false;
 const txt = (en,ru) => language==='ru'?ru:en;
 const description = g=>txt(g.en,g.ru);
-const groupFor = hash=>projects.find(g=>hash==='#'+g.id);
+const groupFor = hash=>projects.find(g=>hash.split('/')[0]==='#'+g.id);
 const filtered = () => photographs.filter(p=>filter==='all'||p.type===filter);
 function card(group,i) {
   const link=document.createElement('a');
@@ -30,16 +31,42 @@ function card(group,i) {
   link.innerHTML='<figure><span class="duration"><svg aria-hidden="true"><use href="#grid"/></svg>'+summary+'</span></figure><div class="caption"><span class="meta"></span><h3></h3><svg class="up-right" aria-hidden="true"><use href="#arrow"/></svg></div><p></p>';
   link.querySelector('figure').prepend(img);
   if(single)link.querySelector('.duration').remove();
-  link.querySelector('.caption .meta').textContent=num(i+1);
+  link.querySelector('.caption .meta').textContent=num(photographs.indexOf(group)+1);
   link.querySelector('h3').textContent=group.title;
   link.querySelector('p').textContent=description(group);
   link.setAttribute('aria-label',group.title+' · '+description(group)+' · '+summary);
   return link;
 }
+function contactPrint(group,key,index) {
+  const link=document.createElement('a'), img=new Image();
+  link.className='proof';
+  link.href='#'+group.id+'/'+(index+1);
+  const id=num(photographs.indexOf(group)+1)+' / '+num(index+1);
+  link.setAttribute('aria-label',group.title+txt(', frame ',', кадр ')+(index+1));
+  img.src=still(key,true); img.alt=''; img.loading='lazy'; img.decoding='async';
+  link.innerHTML='<figure></figure><div><span></span><b></b></div>';
+  link.querySelector('figure').append(img);
+  link.querySelector('span').textContent=group.title;
+  link.querySelector('b').textContent=id;
+  return link;
+}
+$$('[data-view]').forEach(btn=>btn.onclick=()=>{
+  layout=btn.dataset.view;
+  const url=new URL(location.href);
+  if(layout==='sheet')url.searchParams.set('view','sheet');
+  else url.searchParams.delete('view');
+  url.hash='photography';
+  history.replaceState(null,'',url);
+  renderPhotos();
+});
 function renderPhotos() {
   const groups=filtered();
   $('#stills').classList.toggle('all',filter==='all');
-  $('#stills').replaceChildren(...groups.map(card));
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===layout));
+  $('#stills').classList.toggle('sheet',layout==='sheet');
+  $('#stills').replaceChildren(...(layout==='series'?groups.map(card):
+    groups.flatMap(g=>g.frames.map((key,index)=>contactPrint(g,key,index)))));
+  updatePosition();
   const count=groups.reduce((n,g)=>n+g.frames.length,0);
   const plural=count%100>=11&&count%100<=14?'фотографий':count%10===1?'фотография':[2,3,4].includes(count%10)?'фотографии':'фотографий';
   $('#count').textContent=num(count)+' '+txt(count===1?'photograph':'photographs',plural);
@@ -53,7 +80,7 @@ const tabs=featured.map((g,i)=>{
   button.setAttribute('aria-label',g.title);
   button.title=g.title;
   img.src=g.pick?still(g.pick+'-strip'):still(g.frames[0],true);
-  img.alt='';
+  img.alt=''; img.draggable=false;
   img.style.objectPosition=g.position||'50% 44%';
   button.append(img);
   button.onclick=()=>feature(i);
@@ -68,8 +95,30 @@ function alignStrip(smooth=false){
   strip.scrollTo({left,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
 }
 new ResizeObserver(()=>alignStrip()).observe(strip);
+// Drag the film with a mouse. Touch devices use native scrolling.
+let drag=null;
+strip.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button===0)drag={id:e.pointerId,x:e.clientX,left:strip.scrollLeft};
+});
+strip.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId||!e.buttons)return;
+  const delta=e.clientX-drag.x;
+  if(!strip.hasPointerCapture(e.pointerId)){
+    if(Math.abs(delta)<6)return;
+    strip.setPointerCapture(e.pointerId);
+  }
+  strip.scrollLeft=drag.left-delta;
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture']){
+  strip.addEventListener(event,()=>{drag=null});
+}
 function feature(index,animate=true) {
+  const previous=current;
   current=wrap(index,featured.length);
+  if(animate&&current!==previous&&!reduced.matches){
+    const target=current===0?$('.reel'):spot;
+    target.animate([{clipPath:'inset(45% 0)'},{clipPath:'inset(0)'}],{duration:290,easing:'cubic-bezier(.16,.75,.24,1)'});
+  }
   const g=featured[current],intro=current===0;
   $('.opening').hidden=!intro;
   $('.reel').hidden=!intro;
@@ -108,6 +157,9 @@ function showFrame(index) {
   const keys=active.frames;
   if(keys.length===1&&$('.picture img'))return;
   frame=wrap(index,keys.length);
+  if(groupFor(location.hash)===active&&(frame>0||location.hash.includes('/'))){
+    history.replaceState(null,'','#'+active.id+'/'+(frame+1));
+  }
   const key=keys[frame], note=notes[key];
   const image=new Image();
   image.src=still(key);
@@ -126,9 +178,10 @@ function display(group,autoplay=false,first=0){
   $('.picture video')?.pause();
   $('.picture').replaceChildren();
   viewer.classList.toggle('cinema',movie);
+  $('.legend').setAttribute('aria-live',movie?'off':'polite');
   viewer.classList.toggle('single',!movie&&group.frames.length===1);
   $('#series-title').textContent=movie?txt('Showreel','Шоурил'):group.title;
-  document.title=group.title+' — Mark Kaliuzhnyi';
+  document.title=group.title+' — Mark Ponomarenko';
   $('.frames').replaceChildren();
   if(!viewer.open) viewer.showModal();
   if(movie){
@@ -136,9 +189,18 @@ function display(group,autoplay=false,first=0){
     v.controls=true; v.playsInline=true; v.preload='metadata';
     v.poster='assets/films/reel.webp?v=4';
     v.src='assets/films/reel.mp4?v=4';
-    v.setAttribute('aria-label',txt('Silent showreel by Mark Kaliuzhnyi','Шоурил без звука'));
+    v.setAttribute('aria-label',txt('Silent showreel by Mark Ponomarenko','Шоурил без звука'));
     $('.picture').append(v);
-    $('.legend .meta').textContent='00:20';
+    const tc=$('.legend .meta');
+    const tick=(_,info)=>{
+      if(!v.isConnected)return;
+      tc.textContent=timecode(Math.round((info?.mediaTime??v.currentTime)*25));
+      if(info)v.requestVideoFrameCallback(tick);
+    };
+    tick();
+    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);
+    else v.ontimeupdate=()=>tick();
+    v.onended=()=>tc.textContent=timecode(500);
     $('.caption-text').textContent=txt('Silent showreel','Шоурил без звука');
     $('.next-series').href='#photography';
     $('.next-series span').textContent=txt('Photography','Фотографии');
@@ -166,7 +228,7 @@ function dismiss(){
   $('.picture').replaceChildren();
   viewer.close();
   active=null;
-  document.title='Mark Kaliuzhnyi — Photography & Film';
+  document.title='Mark Ponomarenko — Photography & Film';
 }
 function exitViewer(){
   if(enteredFromSite) history.back();
@@ -177,9 +239,13 @@ function exitViewer(){
     $(destination).scrollIntoView({behavior:'instant'});
   }
 }
+function startAt(hash,group){
+  const n=Number(hash.split('/')[1]);
+  return Number.isInteger(n)&&n>0&&n<=group.frames?.length?n-1:0;
+}
 function route() {
   const group=groupFor(location.hash);
-  if(group) display(group);
+  if(group) display(group,false,startAt(location.hash,group));
   else {
     dismiss();
     returnFocus?.focus({preventScroll:true});
@@ -207,7 +273,7 @@ document.addEventListener('click',e=>{
     history.pushState(null,'',link.hash);
   }
   const fromCover=link===spot||link.id==='feature';
-  display(group,true,fromCover?Math.max(0,group.frames.indexOf(group.pick)):0);
+  display(group,true,fromCover?Math.max(0,group.frames.indexOf(group.pick)):startAt(link.hash,group));
 });
 window.addEventListener('hashchange',route);
 viewer.addEventListener('cancel',e=>{e.preventDefault();exitViewer()});
@@ -247,6 +313,9 @@ function localise(lang) {
     el.setAttribute('aria-label',lang==='ru'?el.dataset.label:el.dataset.orig);
   });
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  const name=txt('Mark Ponomarenko','Марк Пономаренко');
+  $('[data-author]').alt=name;
+  tabs[0].title=name; tabs[0].setAttribute('aria-label',name);
   feature(current,false);
   renderPhotos();
 }
@@ -293,5 +362,21 @@ const notes = {
   guitar: ['Duet','Дуэт','A guitarist in the foreground turns towards the keyboard player.'],
 };
 
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const mast=$('.mast'), bar=$('.timeline'), clock=$('.clock'), portrait=$('.shot img');
+function timecode(frames){
+  return [Math.floor(frames/90000),Math.floor(frames/1500)%60,Math.floor(frames/25)%60,frames%25].map(num).join(':');
+}
+function updatePosition(){
+  const y=Math.max(0,window.scrollY);
+  const progress=Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+  mast.classList.toggle('compact',y>36);
+  bar.style.transform='scaleX('+progress+')';
+  clock.textContent=timecode(Math.round(progress*500));
+  portrait.style.transform=reduced.matches?'none':'scale('+(1+.065*Math.min(1,y/innerHeight))+')';
+}
+window.addEventListener('scroll',updatePosition,{passive:true});
+new ResizeObserver(updatePosition).observe(document.body);
+reduced.addEventListener('change',updatePosition);
 localise(language);
 route();

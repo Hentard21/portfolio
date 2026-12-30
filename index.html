@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0a">
-  <title>Mark Kaliuzhnyi — Photography &amp; Film</title>
-  <meta name="description" content="Photographs and moving images by Mark Kaliuzhnyi, based in Yerevan, Armenia. Portraits on film and digital, musicians, and the spaces around people.">
-  <meta property="og:title" content="Mark Kaliuzhnyi — Photography &amp; Film">
-  <meta property="og:description" content="Portraits, documentary photography and a 20-second showreel by Mark Kaliuzhnyi, based in Yerevan, Armenia.">
+  <title>Mark Ponomarenko — Photography &amp; Film</title>
+  <meta name="description" content="Photographs and moving images by Mark Ponomarenko, based in Yerevan, Armenia. Portraits on film and digital, musicians, and the spaces around people.">
+  <meta property="og:title" content="Mark Ponomarenko — Photography &amp; Film">
+  <meta property="og:description" content="Portraits, documentary photography and a 20-second showreel by Mark Ponomarenko, based in Yerevan, Armenia.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://hentard21.github.io/portfolio/assets/share.jpg?v=7">
-  <meta property="og:image:alt" content="Mark Kaliuzhnyi in the studio.">
+  <meta property="og:image" content="https://hentard21.github.io/portfolio/assets/share.jpg?v=8">
+  <meta property="og:image:alt" content="Mark Ponomarenko in the studio.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=8">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sofia-sans-xcond.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/stills/mark.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="catalogue.js?v=7" defer></script>
-  <script src="gallery.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="catalogue.js?v=8" defer></script>
+  <script src="gallery.js?v=8" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -27,8 +27,9 @@
   </svg>
   <a href="#photography" class="skip" data-ru="Перейти к работам">Skip to work</a>
   <header class="mast">
-    <a class="brand" href="#top" aria-label="Mark Kaliuzhnyi"><img src="mark.svg" alt="MK" width="77" height="38"></a>
-    <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="Mark Ponomarenko" data-label="Марк Пономаренко"><img src="mark.svg?v=8" alt="" width="48" height="48"><span class="clock" aria-hidden="true">00:00:00:00</span></a>
+    <i class="timeline" aria-hidden="true"></i>
+    <nav aria-label="Main" data-label="Меню">
       <a href="#reel" data-ru="Шоурил">Showreel</a>
       <a href="#photography" data-ru="Фото">Photography</a>
       <a href="#about" data-ru="Обо мне">About</a>
@@ -37,13 +38,13 @@
     </nav>
   </header>
   <main>
-    <section class="cover" aria-label="Mark Kaliuzhnyi">
+    <section class="cover" aria-label="Mark Ponomarenko" data-label="Марк Пономаренко">
       <div class="reel">
-        <div class="shot"><img src="assets/stills/mark.webp" alt="Mark Kaliuzhnyi" fetchpriority="high" width="1440" height="2160"></div>
+        <div class="shot"><img src="assets/stills/mark.webp" alt="Mark Ponomarenko" data-author fetchpriority="high" width="1440" height="2160"></div>
       </div>
       <div class="opening">
         <p class="kicker"><i></i><span data-ru="Фотограф и кинооператор">Photographer &amp; filmmaker</span></p>
-        <h1 id="name"><span>Mark</span> <span>Kaliuzhnyi</span></h1>
+        <h1 id="name"><span data-ru="Марк">Mark</span> <span data-ru="Пономаренко">Ponomarenko</span></h1>
         <div class="actions"><a class="visit" href="#reel"><span class="circle"><i class="play"></i></span><span data-ru="Смотреть шоурил">Watch showreel</span><small>00:20</small></a><a class="explore" href="#photography"><span data-ru="Фотографии">Photography</span><svg class="down"><use href="#arrow"/></svg></a></div>
       </div>
       <a class="spotlight" hidden href="#photography">
@@ -69,6 +70,7 @@
     <div id="work"></div>
     <section id="photography" class="section" aria-labelledby="photos-title">
       <div class="sectionhead"><h2 id="photos-title" data-ru="Фотография">Photography</h2><span id="count" class="meta" aria-live="polite"></span></div>
+      <div class="tools">
       <div class="filters" role="group" aria-label="Filter series" data-label="Фильтр серий">
         <button data-filter="all" data-ru="Все" aria-pressed="true">All</button>
         <button data-filter="portraits" data-ru="Портреты" aria-pressed="false">Portraits</button>
@@ -76,21 +78,27 @@
         <button data-filter="places" data-ru="Места" aria-pressed="false">Places</button>
         <button data-filter="commercial" data-ru="Бизнес" aria-pressed="false">Commercial</button>
       </div>
+      <div class="layout" role="group" aria-label="Gallery layout" data-label="Вид галереи">
+        <button data-view="series" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg><span data-ru="Серии">Series</span></button>
+        <button data-view="sheet" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg><span data-ru="Контактный лист">Contact sheet</span></button>
+      </div>
+      </div>
       <div id="stills" class="works"></div>
     </section>
     <section id="about" class="section" aria-labelledby="about-title">
-      <div class="bio-image"><img src="assets/stills/waterline.webp" srcset="assets/stills/waterline-sm.webp 427w, assets/stills/waterline.webp 1440w" sizes="(max-width: 700px) 90vw, 38vw" loading="lazy" alt="Waterline, Montenegro" width="1440" height="2160"></div>
+      <figure class="bio-image"><img src="assets/stills/waterline.webp" srcset="assets/stills/waterline-sm.webp 427w, assets/stills/waterline.webp 1440w" sizes="(max-width: 700px) 90vw, 38vw" loading="lazy" alt="" width="1440" height="2160"><figcaption><span data-ru="Берег">Waterline</span><span data-ru="Черногория">Montenegro</span></figcaption></figure>
       <div class="story">
         <p class="kicker"><i></i><span data-ru="Обо мне">About</span></p>
-        <h2 id="about-title">Mark Kaliuzhnyi</h2>
+        <h2 id="about-title" data-ru="Марк Пономаренко">Mark Ponomarenko</h2>
         <p data-ru="Я фотограф и кинооператор, живу в Ереване. Первую камеру купил в Петербурге, когда мы с мастером целый месяц делали акустическую гитару. Мне хотелось запомнить, как она появлялась на свет.">I’m a photographer and camera operator based in Yerevan, Armenia. I bought my first camera in St Petersburg while building an acoustic guitar with a luthier. We spent a month on it. I wanted to remember how it came together.</p>
         <p data-ru="С камерой мне проще знакомиться с людьми. Забавно, как часто в кадре они оказываются одни. В тот день, когда мы снимали портрет в полосах света, студия была полна друзей.">A camera makes it easier for me to get to know people. It still surprises me how often they look alone in my photographs. The day we made the portrait with the strips of light, the studio was full of friends.</p>
         <p data-ru="Сейчас меня особенно интересует, что слышно за границами кадра. Иногда одного знакомого голоса достаточно, чтобы портрет стал совсем другим.">Lately I’ve been thinking about what you’d hear just outside the frame. How would that portrait change if you heard one of those friends start to laugh?</p>
-        <a class="social" href="https://www.instagram.com/mark.ponomarenko_/" target="_blank" rel="noopener noreferrer"><span data-ru="Написать в Instagram">Message me on Instagram</span><svg class="up-right"><use href="#arrow"/></svg></a>
+        <div class="contacts"><a class="social" href="https://www.instagram.com/mark.ponomarenko_/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><svg class="up-right"><use href="#arrow"/></svg></a>
+        <a class="social" href="https://t.me/ponomarenko49" target="_blank" rel="noopener noreferrer">Telegram<svg class="up-right"><use href="#arrow"/></svg></a></div>
       </div>
     </section>
   </main>
-  <footer><span>© Mark Kaliuzhnyi</span><a href="#top"><span data-ru="Наверх">Back to top</span><svg class="up"><use href="#arrow"/></svg></a></footer>
+  <footer><span data-ru="© Марк Пономаренко">© Mark Ponomarenko</span><img src="mark.svg?v=8" width="48" height="48" alt=""><a href="#top"><span data-ru="Наверх">Back to top</span><svg class="up"><use href="#arrow"/></svg></a></footer>
   <dialog id="viewer" aria-labelledby="series-title">
     <div class="stage">
       <header class="stagebar">
