@@ -15,9 +15,9 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sofia-sans-xcond.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/stills/red.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="catalogue.js?v=5" defer></script>
-  <script src="gallery.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="catalogue.js?v=6" defer></script>
+  <script src="gallery.js?v=6" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -25,7 +25,7 @@
     <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
   </svg>
-  <a href="#photography" class="skip" data-ru="Перейти к сериям">Skip to work</a>
+  <a href="#photography" class="skip" data-ru="Перейти к работам">Skip to work</a>
   <header class="mast">
     <a class="brand" href="#top" aria-label="Mark Kaliuzhnyi"><img src="mark.svg" alt="MK" width="77" height="38"></a>
     <nav aria-label="Main">
@@ -94,7 +94,7 @@
   <dialog id="viewer" aria-labelledby="series-title">
     <div class="stage">
       <header class="stagebar">
-        <a class="return" href="#photography"><svg><use href="#grid"/></svg><span data-ru="Все серии">All work</span></a>
+        <a class="return" href="#photography"><svg><use href="#grid"/></svg><span data-ru="Все работы">All work</span></a>
         <h2 id="series-title"></h2>
         <button class="close circle" data-label="Закрыть" aria-label="Close" autofocus><svg><use href="#cross"/></svg></button>
       </header>
@@ -106,7 +106,7 @@
       <div class="infobar">
         <div class="legend" aria-live="polite"><span class="meta"></span><span class="caption-text"></span></div>
         <div class="frames"></div>
-        <a class="next-series" href="#work"><span data-ru="Следующая серия">Next series</span><svg><use href="#arrow"/></svg></a>
+        <a class="next-series" href="#photography"><span data-ru="Следующая работа">Next project</span><svg><use href="#arrow"/></svg></a>
       </div>
     </div>
   </dialog>

@@ -18,14 +18,18 @@ const filtered = () => photographs.filter(p=>filter==='all'||p.type===filter);
 function card(group,i) {
   const link=document.createElement('a');
   link.className='project'; link.href='#'+group.id;
+  const single = group.frames.length===1;
   const summary = num(group.frames.length);
   const img = new Image(),key=group.frames[0];
   img.loading='lazy'; img.decoding='async'; img.alt='';
+  const large=filter==='all' && i%5<2;
+  img.sizes='(max-width: 900px) 46vw, '+(large?'52vw':'30vw');
+  img.srcset=still(key,true)+' '+group.widths[0]+'w, '+still(key)+' '+group.widths[1]+'w';
   img.src=still(key,true);
-  if (innerWidth>730 && filter==='all' && i%5<2) img.src=still(key);
   img.style.objectPosition=group.position;
   link.innerHTML='<figure><span class="duration"><svg aria-hidden="true"><use href="#grid"/></svg>'+summary+'</span></figure><div class="caption"><span class="meta"></span><h3></h3><svg class="up-right" aria-hidden="true"><use href="#arrow"/></svg></div><p></p>';
   link.querySelector('figure').prepend(img);
+  if(single)link.querySelector('.duration').remove();
   link.querySelector('.caption .meta').textContent=num(i+1);
   link.querySelector('h3').textContent=group.title;
   link.querySelector('p').textContent=description(group);
@@ -36,7 +40,9 @@ function renderPhotos() {
   const groups=filtered();
   $('#stills').classList.toggle('all',filter==='all');
   $('#stills').replaceChildren(...groups.map(card));
-  $('#count').textContent=num(groups.length)+' '+txt('series',groups.length===1?'серия':(groups.length%10>=2&&groups.length%10<=4?'серии':'серий'));
+  const count=groups.reduce((n,g)=>n+g.frames.length,0);
+  const plural=count%100>=11&&count%100<=14?'фотографий':count%10===1?'фотография':[2,3,4].includes(count%10)?'фотографии':'фотографий';
+  $('#count').textContent=num(count)+' '+txt(count===1?'photograph':'photographs',plural);
   $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
 $$('[data-filter]').forEach(btn=>btn.onclick=()=>{filter=btn.dataset.filter;renderPhotos()});
@@ -63,18 +69,19 @@ $('.steps .prev').onclick=()=>feature(current-1);
 function showFrame(index) {
   if(!active?.frames)return;
   const keys=active.frames;
+  if(keys.length===1&&$('.picture img'))return;
   frame=wrap(index,keys.length);
   const key=keys[frame], note=notes[key];
   const image=new Image();
   image.src=still(key);
   image.draggable=false;
   image.alt=note?txt(note[2],note[1]):active.title+' · '+description(active)+' · '+num(frame+1);
-  image.onclick=()=>showFrame(frame+1);
+  if(keys.length>1)image.onclick=()=>showFrame(frame+1);
   $('.picture').replaceChildren(image);
   $('.legend .meta').textContent=num(frame+1)+' / '+num(keys.length);
   $('.caption-text').textContent=note?txt(note[0],note[1]):description(active);
   $$('.frames button').forEach((b,i)=>b.setAttribute('aria-pressed',frame===i));
-  new Image().src=still(keys[wrap(frame+1,keys.length)]);
+  if(keys.length>1)new Image().src=still(keys[wrap(frame+1,keys.length)]);
 }
 function display(group,autoplay=false){
   active=group;
@@ -82,6 +89,7 @@ function display(group,autoplay=false){
   $('.picture video')?.pause();
   $('.picture').replaceChildren();
   viewer.classList.toggle('cinema',movie);
+  viewer.classList.toggle('single',!movie&&group.frames.length===1);
   $('#series-title').textContent=movie?txt('Showreel','Шоурил'):group.title;
   document.title=group.title+' — Mark Kaliuzhnyi';
   $('.frames').replaceChildren();
@@ -102,8 +110,9 @@ function display(group,autoplay=false){
   }
   const options=filtered().includes(group)?filtered():photographs;
   const next=options[wrap(options.indexOf(group)+1,options.length)];
-  $('.next-series').href='#'+next.id;
-  $('.next-series span').textContent=txt('Next series','Следующая серия');
+  $('.next-series').href=options.length===1?'#photography':'#'+next.id;
+  $('.next-series span').textContent=options.length===1?txt('Photography','Фотографии'):txt('Next project','Следующая работа');
+  if(group.frames.length===1){showFrame(0);return}
   $('.frames').style.setProperty('--n',group.frames.length);
   $('.frames').replaceChildren(...group.frames.map((key,i)=>{
     const b=document.createElement('button'),img=new Image();
@@ -125,8 +134,10 @@ function dismiss(){
 function exitViewer(){
   if(enteredFromSite) history.back();
   else {
-    history.replaceState(null,'',location.pathname+location.search);
+    const destination=active===film?'#top':'#photography';
+    history.replaceState(null,'',destination);
     dismiss();
+    $(destination).scrollIntoView({behavior:'instant'});
   }
 }
 function route() {
@@ -211,15 +222,29 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{
 const notes = {
   red: ['Red light','Красный свет','A woman lowers her sunglasses and looks into the camera under red neon.'],
   glasses: ['Reflections','Отражения','A smile in profile, shop lights reflected in dark glasses.'],
-  pavement: ['After dark','После заката','A woman holding her sunglasses walks in the light of a sign.'],
   suspended: ['Suspended, Khibiny Mountains','Хибины','Three empty chairs hang above a lone figure on the snow in the Khibiny Mountains.'],
   study: ['Light Study, film','Этюд света, плёнка','A strip of sunlight crosses a seated woman’s face as she lifts her hands to her hair.'],
   waterline: ['Waterline, Montenegro','Берег, Черногория','A woman walks along the shore in Montenegro. A white sail is just visible across the water.'],
-  live: ['At the microphone','У микрофона','A musician sings into a microphone on an outdoor stage.'],
-  interlude: ['Interlude','Интерлюдия','The same musician smiles between songs.'],
-  mic: ['In the studio','В студии','A close portrait of the singer and a microphone.'],
-  keys: ['Keys','Клавиши','A musician in glasses at a keyboard.'],
-  duet: ['Duet','Дуэт','A keyboard player and guitarist in a recording studio.'],
+  flight: ['Birds above the cornice','Птицы над карнизом','A flock circles a sunlit arcade high above the corner of a building.'],
+  aster: ['Fujifilm X-Pro1, 2024','Fujifilm X-Pro1, 2024','Purple flowers and their reflection against distant city lights.'],
+  'fountains-1': ['A single line on water','Линия на воде','A duck cuts a bright wake across dark, still water.'],
+  slit: ['Stripes','Полосы света','One eye looks out from behind a sleeve in slanting light.'],
+  'cover-hand': ['Averted','Отворот','A man covers his face with one hand beside a row of diagonal shadows.'],
+  chiaroscuro: ['Half light','Полутень','A hand rests at the temple, one side of the face in deep shadow.'],
+  'slats-1': ['Eye','Взгляд','A close view of one eye, cheek and the bridge of a nose.'],
+  turn: ['Back turned','Со спины','A woman in a black top against a white wall, both hands behind her back.'],
+  seated: ['Seated','На полу','A barefoot woman sits in profile and turns towards the camera.'],
+  gaze: ['Portrait','Портрет','A close portrait on a pale background.'],
+  beam: ['A strip of light','Полоса света','A horizontal shaft of light crosses the eyes of a woman in black.'],
+  backdrop: ['Outside the frame, film','За кадром, плёнка','A studio light hangs over a woman on a stool.'],
+  strand: ['Film','Плёнка','Her hair falls across her face as she looks down.'],
+  'window-seat': ['By the window','У окна','She rests her cheek on her hand in front of a bright studio window.'],
+  roofs: ['Rooftops','Крыши','Red roofs framed by a narrow opening above Kotor.'],
+  belfry: ['Two towers','Две башни','A pair of bell towers rise above the tiled roofs of Kotor.'],
+  wake: ['The bay','Бухта','A motorboat draws a diagonal line across green water.'],
+  voice: ['Voice','Голос','A musician holds a microphone against a plain warm backdrop.'],
+  keyboard: ['Hands','Руки','A hand over the keys, the keyboard receding into the frame.'],
+  guitar: ['Duet','Дуэт','A guitarist in the foreground turns towards the keyboard player.'],
 };
 
 localise(language);
