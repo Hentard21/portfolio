@@ -46,7 +46,7 @@ function feature(index) {
   current=wrap(index,featured.length);
   const target=shots[current],key=target.dataset.key;
   if(!target.children.length){
-    const image=new Image(); image.alt=''; image.src=key==='reel'?'assets/films/reel.webp':still(key); target.append(image);
+    const image=new Image(); image.alt=''; image.src=key==='reel'?'assets/films/reel.webp?v=4':still(key); target.append(image);
   }
   shots.forEach((shot,i)=>{
     shot.classList.toggle('is-active',i===current);
@@ -89,11 +89,11 @@ function display(group,autoplay=false){
   if(movie){
     const v=document.createElement('video');
     v.controls=true; v.playsInline=true; v.preload='metadata';
-    v.poster='assets/films/reel.webp';
-    v.src='assets/films/reel.mp4';
+    v.poster='assets/films/reel.webp?v=4';
+    v.src='assets/films/reel.mp4?v=4';
     v.setAttribute('aria-label',txt('Silent showreel by Mark Kaliuzhnyi','Шоурил без звука'));
     $('.picture').append(v);
-    $('.legend .meta').textContent='00:30';
+    $('.legend .meta').textContent='00:20';
     $('.caption-text').textContent=txt('Silent showreel','Шоурил без звука');
     $('.next-series').href='#photography';
     $('.next-series span').textContent=txt('Photography','Фотографии');
