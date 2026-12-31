@@ -189,8 +189,8 @@ function display(group,autoplay=false,first=0){
     const v=document.createElement('video');
     v.controls=true; v.playsInline=true; v.preload='metadata';
     v.poster='assets/films/reel.webp?v=4';
-    v.src='assets/films/reel.mp4?v=4';
-    v.setAttribute('aria-label',txt('Silent showreel by Mark Ponomarenko','Шоурил без звука'));
+    v.src='assets/films/reel.mp4?v=10';
+    v.setAttribute('aria-label',txt('Showreel by Mark Ponomarenko with music','Шоурил Марка Пономаренко с музыкой'));
     $('.picture').append(v);
     const tc=$('.legend .meta');
     const tick=(_,info)=>{
@@ -202,7 +202,7 @@ function display(group,autoplay=false,first=0){
     if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick);
     else v.ontimeupdate=()=>tick();
     v.onended=()=>tc.textContent=timecode(500);
-    $('.caption-text').textContent=txt('Silent showreel','Шоурил без звука');
+    $('.caption-text').textContent='Nocturnal Tension · Suno';
     $('.next-series').href='#photography';
     $('.next-series span').textContent=txt('Photography','Фотографии');
     if(autoplay)v.play().catch(()=>{});
@@ -329,6 +329,9 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{
 });
 
 const notes = {
+  rangefinder: ["The camera","Камера","A black camera catches the light against a ribbed dress."],
+  reach: ["Arms raised","Руки вверх","A blunt bob framed by two black sleeves."],
+  markings: ["Road markings","Разметка","A figure stands on the road beneath a lit tower."],
   rider:['In the saddle','В седле','A rider turns towards the camera as the horse passes a bank of bright windows.'],
   rein:['At the reins','Узда','Two women adjust a bridle on either side of a piebald horse.'],
   arena:['The riding hall','Манеж','A rider pauses beneath the high windows of an indoor arena.'],
