@@ -9,7 +9,7 @@ const photographs = [
   {"id":"adriatic","title":"Adriatic","type":"portraits","en":"Montenegro","ru":"Черногория","frames":["blue-water-1","blue-water-2","blue-water-3","blue-water-4","ontherocks","circles"],"position":"50% 48%","widths":[453,1280],"pick":"blue-water-4"},
   {"id":"double-take","title":"Double Take","type":"portraits","en":"Two faces at the bar","ru":"Два лица в баре","frames":["double"],"position":"44% 42%","pick":"double","widths":[740,2160]},
   {"id":"neon-hours","title":"Neon Hours","type":"portraits","en":"Night portraits","ru":"Ночной портрет","frames":["red","glasses"],"position":"50% 38%","widths":[427,1200],"pick":"red"},
-  {"id":"white-room","title":"White Room","type":"portraits","en":"Studio portraits","ru":"Портрет в студии","frames":["turn","seated","gaze","reach","pause","softbox"],"position":"50% 17%","widths":[630,1620],"pick":"gaze"},
+  {"id":"white-room","title":"White Room","type":"portraits","en":"Studio portraits","ru":"Портрет в студии","frames":["turn","seated","gaze","reach","pause","softbox","shoulder"],"position":"50% 10%","widths":[630,1620],"pick":"shoulder","usePickAsCover":true},
   {"id":"fog-line","title":"Fog Line","type":"places","en":"At the water’s edge","ru":"Вдоль воды","frames":["haze-3","haze-2","haze-5","haze-6"],"position":"82% 50%","widths":[680,1920],"pick":"haze-3"},
   {"id":"between-takes","title":"Between Takes","type":"portraits","en":"In the studio, film and digital","ru":"Студия, плёнка и цифра","frames":["beam","backdrop","strand","window-seat"],"position":"50% 22%","widths":[559,1438],"pick":"strand","usePickAsCover":true},
   {"id":"stone-steps","title":"Above Kotor","type":"places","en":"Bay of Kotor, Montenegro","ru":"Которский залив, Черногория","frames":["roofs","belfry","wake","rangefinder"],"position":"50% 53%","widths":[560,1440],"pick":"belfry"},
@@ -23,5 +23,6 @@ const photographs = [
   {"id":"intersections","title":"Wake","type":"places","en":"A single line on water","ru":"Линия на воде","frames":["fountains-1"],"position":"50% 50%","widths":[680,1920],"pick":"fountains-1"},
   {"id":"in-the-crowd","title":"In the Crowd","type":"documentary","en":"A historical reenactment","ru":"Историческая реконструкция","frames":["winter-2","winter-4","winter-6","winter-1"],"position":"50% 51%","widths":[680,1920],"pick":"winter-4"},
   {"id":"mastermind","title":"Mastermind","type":"commercial","en":"Business workshops","ru":"Бизнес-тренинги","frames":["round-table-8","round-table-5","round-table-6"],"position":"50% 44%","widths":[453,1280],"pick":"round-table-8"},
-  {"id":"carry","title":"Carry","type":"commercial","en":"Product photography","ru":"Предметная съёмка","frames":["product-3","product-2","product-5","product-6","product-4"],"position":"50% 50%","widths":[453,1280],"pick":"product-4"}
+  {"id":"carry","title":"Carry","type":"commercial","en":"Product photography","ru":"Предметная съёмка","frames":["product-3","product-2","product-5","product-6","product-4"],"position":"50% 50%","widths":[453,1280],"pick":"product-4"},
+  {"id":"off-season","title":"Off Season","type":"places","en":"November in Montenegro","ru":"Ноябрь в Черногории","frames":["islet","halo","pier","awning"],"position":"50% 56%","widths":[560,1440],"pick":"islet","usePickAsCover":true}
 ];

@@ -329,6 +329,11 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{
 });
 
 const notes = {
+  awning: ["Under the awning","Под красным навесом","Two women pass a bar framed by a narrow stone alley."],
+  pier: ["The pier","Пирс","A sunlit pier reaches into the bay towards a dark headland."],
+  halo: ["Backlight","Контровой свет","Low light outlines a solitary figure on a pebble beach."],
+  islet: ["White dress","Белое платье","A woman in white faces a rocky island across the bay."],
+  shoulder: ["Over the shoulder","Через плечо","A seated woman in a white top turns towards the camera."],
   circles: ["Two circles","Два круга","A circular arch and a footbridge reflected in still water by the sea."],
   ontherocks: ["On the rocks","На скалах","A woman sits beside a bronze dancer on the rocks above the Adriatic."],
   softbox: ["Before the shoot","До начала","Beneath a large softbox, a woman stands with her back to the camera."],
