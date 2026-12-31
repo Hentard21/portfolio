@@ -329,6 +329,10 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{
 });
 
 const notes = {
+  circles: ["Two circles","Два круга","A circular arch and a footbridge reflected in still water by the sea."],
+  ontherocks: ["On the rocks","На скалах","A woman sits beside a bronze dancer on the rocks above the Adriatic."],
+  softbox: ["Before the shoot","До начала","Beneath a large softbox, a woman stands with her back to the camera."],
+  pause: ["Pause","Пауза","A woman in a black top rests her head on one arm, her other hand raised."],
   rangefinder: ["The camera","Камера","A black camera catches the light against a ribbed dress."],
   reach: ["Arms raised","Руки вверх","A blunt bob framed by two black sleeves."],
   markings: ["Road markings","Разметка","A figure stands on the road beneath a lit tower."],
